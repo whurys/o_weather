@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Brossard Weather</title>
+    <h:outputStylesheet name="css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</h:head>
+
+<h:body>
+    <div class="weather-container">
+        <p:card styleClass="current-weather-card">
+            <f:facet name="title">
+                Current Weather in Brossard, QC
+            </f:facet>
+            <f:facet name="subtitle">
+                <h:outputText value="#{weatherBean.currentDayForecast.date}">
+                    <f:convertDateTime type="localDate" pattern="EEEE, MMM d, yyyy" />
+                </h:outputText>
+            </f:facet>
+
+            <div class="current-weather-content">
+                <div class="weather-icon-large">
+                    <i class="#{weatherBean.currentDayForecast.icon}" style="font-size: 4rem;"></i>
+                </div>
+                <div class="weather-details">
+                    <h1>#{weatherBean.currentDayForecast.maxTemp}°C / #{weatherBean.currentDayForecast.minTemp}°C</h1>
+                    <h3>#{weatherBean.currentDayForecast.weatherDescription}</h3>
+                    <p>Feels like: #{weatherBean.currentDayForecast.maxFeelsLike}°C</p>
+                    <p>Precipitation: #{weatherBean.currentDayForecast.precipitationProb}%</p>
+                </div>
+            </div>
+        </p:card>
+
+        <p:divider />
+
+        <h2>7-Day Forecast</h2>
+        <div class="forecast-container">
+            <p:carousel value="#{weatherBean.weeklyForecast}" var="day" responsive="true" 
+                        itemStyle="text-align:center" numVisible="3" numScroll="1">
+                <div class="forecast-item">
+                    <div class="forecast-date">
+                        <h:outputText value="#{day.date}">
+                            <f:convertDateTime type="localDate" pattern="EEE, MMM d" />
+                        </h:outputText>
+                    </div>
+                    <div class="forecast-icon">
+                        <i class="#{day.icon}" style="font-size: 2rem;"></i>
+                    </div>
+                    <div class="forecast-temp">
+                        <h:outputText value="#{day.maxTemp}°C" style="font-weight: bold;" />
+                        <h:outputText value=" / #{day.minTemp}°C" />
+                    </div>
+                    <div class="forecast-desc">
+                        #{day.weatherDescription}
+                    </div>
+                    <div class="forecast-rain" rendered="#{day.precipitationProb > 0}">
+                        <i class="pi pi-tint"></i> #{day.precipitationProb}%
+                    </div>
+                </div>
+            </p:carousel>
+        </div>
+    </div>
+</h:body>
+</html>

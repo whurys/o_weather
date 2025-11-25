@@ -1,0 +1,6 @@
+com\pulse4j\weather\model\WeatherData$CurrentWeather.class
+com\pulse4j\weather\service\WeatherService.class
+com\pulse4j\weather\model\WeatherData.class
+com\pulse4j\weather\service\Test.class
+com\pulse4j\weather\model\WeatherData$Daily.class
+com\pulse4j\weather\model\DailyForecast.class
